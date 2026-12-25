@@ -1,0 +1,221 @@
+<div class="lab-section" #labSection>
+  <!-- SECTION HEADER -->
+
+  <div class="lab-header">
+    <div class="section-label">
+      <span class="label-line"></span>
+      05 / AI & FUTURE LAB
+    </div>
+
+    <h2 class="lab-heading">
+      THE EXPERIMENTAL
+      <span>LAB.</span>
+    </h2>
+
+    <p class="lab-description">
+      A space where curiosity meets technology. Exploring artificial intelligence, autonomous
+      agents, and the future of intelligent digital experiences.
+    </p>
+  </div>
+
+  <!-- MAIN SHOWCASE -->
+
+  <div class="lab-showcase">
+    <!-- NEURAL NETWORK PANEL -->
+
+    <div class="neural-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="status-dot"></span>
+          NEURAL NETWORK
+        </div>
+
+        <span class="panel-code"> EXPERIMENT / 001 </span>
+      </div>
+
+      <div class="neural-visual">
+        <div class="neural-glow"></div>
+
+        <svg
+          viewBox="0 0 500 350"
+          class="neural-svg"
+          role="img"
+          aria-label="Decorative animated neural network"
+        >
+          <!-- CONNECTIONS -->
+
+          <g class="connections">
+            <line x1="70" y1="90" x2="200" y2="70" />
+            <line x1="70" y1="90" x2="200" y2="175" />
+            <line x1="70" y1="90" x2="200" y2="280" />
+
+            <line x1="70" y1="175" x2="200" y2="70" />
+            <line x1="70" y1="175" x2="200" y2="175" />
+            <line x1="70" y1="175" x2="200" y2="280" />
+
+            <line x1="70" y1="260" x2="200" y2="70" />
+            <line x1="70" y1="260" x2="200" y2="175" />
+            <line x1="70" y1="260" x2="200" y2="280" />
+
+            <line x1="200" y1="70" x2="340" y2="110" />
+            <line x1="200" y1="70" x2="340" y2="240" />
+
+            <line x1="200" y1="175" x2="340" y2="110" />
+            <line x1="200" y1="175" x2="340" y2="240" />
+
+            <line x1="200" y1="280" x2="340" y2="110" />
+            <line x1="200" y1="280" x2="340" y2="240" />
+
+            <line x1="340" y1="110" x2="440" y2="175" />
+            <line x1="340" y1="240" x2="440" y2="175" />
+          </g>
+
+          <!-- INPUT NODES -->
+
+          <g class="neural-nodes input-nodes">
+            <circle cx="70" cy="90" r="10" />
+            <circle cx="70" cy="175" r="10" />
+            <circle cx="70" cy="260" r="10" />
+          </g>
+
+          <!-- HIDDEN NODES -->
+
+          <g class="neural-nodes hidden-nodes">
+            <circle cx="200" cy="70" r="12" />
+            <circle cx="200" cy="175" r="12" />
+            <circle cx="200" cy="280" r="12" />
+
+            <circle cx="340" cy="110" r="12" />
+            <circle cx="340" cy="240" r="12" />
+          </g>
+
+          <!-- OUTPUT NODE -->
+
+          <g class="neural-nodes output-nodes">
+            <circle cx="440" cy="175" r="16" />
+          </g>
+        </svg>
+
+        <div class="neural-label label-input">INPUT</div>
+
+        <div class="neural-label label-output">OUTPUT</div>
+      </div>
+
+      <div class="neural-footer">
+        <span> INTERACTIVE AI VISUALIZATION </span>
+
+        <span class="neural-status">
+          <span class="status-dot"></span>
+          VISUALIZATION ACTIVE
+        </span>
+      </div>
+    </div>
+
+    <!-- TERMINAL PANEL -->
+
+    <div class="terminal-panel">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <span> venu-ai-lab </span>
+
+        <span class="terminal-version"> v1.0 </span>
+      </div>
+
+      <div class="terminal-body">
+        <div class="terminal-welcome">VENU.EXE / EXPERIMENTAL TERMINAL</div>
+
+        <div class="terminal-history" aria-live="polite">
+          @for (line of terminalHistory(); track $index) {
+            <div class="terminal-line" [class.command-line]="line.type === 'command'">
+              @if (line.type === 'command') {
+                <span class="terminal-prompt">&gt;</span>
+              }
+
+              <span>{{ line.text }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- TERMINAL INPUT -->
+
+      <form class="terminal-input" (ngSubmit)="executeCommand()">
+        <span class="terminal-prompt"> &gt;_ </span>
+
+        <input
+          type="text"
+          name="terminalCommand"
+          [(ngModel)]="terminalInput"
+          placeholder="Type help..."
+          aria-label="Terminal command"
+          autocomplete="off"
+          maxlength="100"
+        />
+
+        <button type="submit" aria-label="Execute terminal command">↗</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI CONCEPT CARDS -->
+
+  <div class="concept-section">
+    <div class="concept-heading">
+      <span> AREAS OF EXPLORATION </span>
+
+      <h3>
+        EXPLORING
+        <span>WHAT'S NEXT.</span>
+      </h3>
+    </div>
+
+    <div class="concept-grid">
+      @for (concept of concepts; track concept.number) {
+        <article class="concept-card" [style.--concept-color]="concept.color">
+          <div class="concept-top">
+            <span class="concept-number">
+              {{ concept.number }}
+            </span>
+
+            <span class="concept-arrow"> ↗ </span>
+          </div>
+
+          <div class="concept-icon">
+            {{ concept.icon }}
+          </div>
+
+          <h4>
+            {{ concept.title }}
+          </h4>
+
+          <p>
+            {{ concept.description }}
+          </p>
+
+          <div class="concept-tags">
+            @for (tag of concept.tags; track tag) {
+              <span>
+                {{ tag }}
+              </span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  <!-- SECTION FOOTER -->
+
+  <div class="lab-footer">
+    <span class="footer-line"></span>
+
+    <p>EXPERIMENT. LEARN. BUILD. REPEAT.</p>
+
+    <span class="footer-line"></span>
+  </div>
+</div>

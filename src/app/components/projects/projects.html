@@ -1,0 +1,136 @@
+<div class="projects-section" #projectsSection>
+  <!-- SECTION HEADER -->
+
+  <div class="projects-header">
+    <div class="section-label">
+      <span class="label-line"></span>
+      03 / SELECTED WORK
+    </div>
+
+    <h2 class="projects-heading">
+      THINGS I'VE
+
+      <span> BROUGHT TO LIFE. </span>
+    </h2>
+
+    <p class="projects-description">
+      A collection of applications, experiments, and ideas showcasing my development journey.
+    </p>
+  </div>
+
+  <!-- PROJECTS GRID -->
+
+  <div class="projects-grid">
+    @for (project of projects; track project.id) {
+      <article class="project-card" appTilt [style.--project-color]="project.color">
+        <!-- PROJECT VISUAL -->
+
+        <div class="project-visual">
+          <div class="visual-grid"></div>
+
+          <div class="visual-glow"></div>
+
+          <div class="project-top">
+            <span class="project-number"> PROJECT / {{ project.number }} </span>
+
+            <span class="project-status">
+              {{ project.status }}
+            </span>
+          </div>
+
+          <!-- FUTURISTIC PROJECT ICON -->
+
+          <div class="project-symbol">
+            <div class="symbol-ring ring-one"></div>
+
+            <div class="symbol-ring ring-two"></div>
+
+            <div class="symbol-core">
+              {{ project.icon }}
+            </div>
+          </div>
+
+          <div class="visual-bottom">
+            <span>
+              {{ project.category }}
+            </span>
+
+            <span class="visual-arrow"> ↗ </span>
+          </div>
+        </div>
+
+        <!-- PROJECT CONTENT -->
+
+        <div class="project-content">
+          <div class="project-category">
+            {{ project.category }}
+          </div>
+
+          <h3>
+            {{ project.title }}
+          </h3>
+
+          <h4>
+            {{ project.subtitle }}
+          </h4>
+
+          <p>
+            {{ project.description }}
+          </p>
+
+          <!-- TECHNOLOGIES -->
+
+          <div class="project-tech">
+            @for (tech of project.technologies; track tech) {
+              <span class="tech-tag">
+                {{ tech }}
+              </span>
+            }
+          </div>
+
+          <!-- PROJECT LINKS -->
+
+          <div class="project-links">
+            @if (project.githubUrl) {
+              <a
+                [href]="project.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                GitHub
+                <span aria-hidden="true">↗</span>
+              </a>
+            }
+
+            @if (project.liveUrl) {
+              <a
+                [href]="project.liveUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link live-link"
+              >
+                Live Demo
+                <span aria-hidden="true">↗</span>
+              </a>
+            }
+
+            @if (!project.githubUrl && !project.liveUrl) {
+              <span class="project-unavailable"> Links coming soon </span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  <!-- BOTTOM MESSAGE -->
+
+  <div class="projects-footer">
+    <span class="footer-line"></span>
+
+    <p>MORE IDEAS. MORE CODE. MORE INNOVATION.</p>
+
+    <span class="footer-line"></span>
+  </div>
+</div>

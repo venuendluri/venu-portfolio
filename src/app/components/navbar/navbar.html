@@ -1,0 +1,99 @@
+<header class="navbar" [class.scrolled]="isScrolled()">
+  <!-- LOGO -->
+
+  <a href="#home" class="logo" (click)="navigateTo('home'); $event.preventDefault()">
+    VENU<span>.EXE</span>
+  </a>
+
+  <!-- NAVIGATION LINKS -->
+
+  <nav
+    id="portfolio-navigation"
+    class="nav-links"
+    [class.active]="isMenuOpen()"
+    aria-label="Main navigation"
+  >
+    <a
+      href="#home"
+      [class.active-link]="activeSection() === 'home'"
+      (click)="navigateTo('home'); $event.preventDefault()"
+    >
+      Home
+    </a>
+
+    <a
+      href="#about"
+      [class.active-link]="activeSection() === 'about'"
+      (click)="navigateTo('about'); $event.preventDefault()"
+    >
+      About
+    </a>
+
+    <a
+      href="#skills"
+      [class.active-link]="activeSection() === 'skills'"
+      (click)="navigateTo('skills'); $event.preventDefault()"
+    >
+      Skills
+    </a>
+
+    <a
+      href="#projects"
+      [class.active-link]="activeSection() === 'projects'"
+      (click)="navigateTo('projects'); $event.preventDefault()"
+    >
+      Projects
+    </a>
+
+    <a
+      href="#experience"
+      [class.active-link]="activeSection() === 'experience'"
+      (click)="navigateTo('experience'); $event.preventDefault()"
+    >
+      Experience
+    </a>
+
+    <a
+      href="#ai-lab"
+      [class.active-link]="activeSection() === 'ai-lab'"
+      (click)="navigateTo('ai-lab'); $event.preventDefault()"
+    >
+      AI Lab
+    </a>
+
+    <a
+      href="#contact"
+      [class.active-link]="activeSection() === 'contact'"
+      (click)="navigateTo('contact'); $event.preventDefault()"
+    >
+      Contact
+    </a>
+  </nav>
+
+  <!-- CONNECT BUTTON -->
+
+  <a href="#contact" class="connect-btn" (click)="navigateTo('contact'); $event.preventDefault()">
+    Let's Connect
+  </a>
+
+  <!-- MOBILE MENU -->
+
+  <button
+    class="menu-toggle"
+    type="button"
+    [attr.aria-expanded]="isMenuOpen()"
+    aria-controls="portfolio-navigation"
+    aria-label="Toggle navigation menu"
+    (click)="toggleMenu()"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- SCROLL PROGRESS BAR -->
+
+  <div class="scroll-progress">
+    <div class="progress-fill" [style.width.%]="scrollProgress()"></div>
+  </div>
+</header>

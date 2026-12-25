@@ -1,0 +1,421 @@
+@use 'tailwindcss';
+
+:root {
+  --bg-primary: #080808;
+  --bg-secondary: #111118;
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #a1a1aa;
+
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #00e5ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background: var(--bg-primary);
+  color: var(--text-primary);
+
+  font-family: 'Inter', Arial, sans-serif;
+
+  overflow-x: hidden;
+}
+
+main {
+  width: 100%;
+}
+
+main > section {
+  width: 100%;
+  min-height: auto;
+  padding: 0 8% 64px;
+  scroll-margin-top: 80px;
+}
+
+main > section:first-child {
+  padding-top: 80px;
+  padding-bottom: 64px;
+}
+
+main > section:last-of-type {
+  padding-bottom: 48px;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent-purple);
+  color: white;
+}
+
+@media (max-width: 1024px) {
+  main > section {
+    padding: 0 6% 54px;
+  }
+
+  main > section:first-child {
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  main > section {
+    padding: 0 5% 44px;
+    scroll-margin-top: 70px;
+  }
+
+  main > section:first-child {
+    padding-top: 70px;
+  }
+
+  main > section:last-of-type {
+    padding-bottom: 36px;
+  }
+}
+/* ==========================================
+   SMOOTH SECTION NAVIGATION
+========================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+main > section {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  main > section {
+    scroll-margin-top: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* ==========================================
+   STEP 18 - RESPONSIVE OPTIMIZATION
+========================================== */
+
+:root {
+  --page-padding: clamp(20px, 5vw, 100px);
+  --section-spacing: clamp(60px, 8vw, 100px);
+}
+
+/* Global layout */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+main {
+  width: 100%;
+}
+
+main > section {
+  width: 100%;
+  max-width: 1600px;
+
+  margin-inline: auto;
+
+  padding: var(--section-spacing) var(--page-padding);
+
+  scroll-margin-top: 80px;
+}
+
+/* Hero */
+
+main > section#home {
+  padding-top: 80px;
+}
+
+/* Media */
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* Laptop */
+
+@media (max-width: 1200px) {
+  :root {
+    --page-padding: 5%;
+    --section-spacing: 75px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  :root {
+    --page-padding: 5%;
+    --section-spacing: 65px;
+  }
+
+  main > section#home {
+    padding-top: 75px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 20px;
+    --section-spacing: 55px;
+  }
+
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  main > section {
+    scroll-margin-top: 70px;
+  }
+
+  main > section#home {
+    padding-top: 65px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+  :root {
+    --page-padding: 16px;
+    --section-spacing: 45px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ==========================================
+   STEP 19 - INTERACTIVE POLISH
+========================================== */
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Interactive focus */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 4px;
+}
+
+/* Smooth interactive cards */
+
+.skill-card,
+.project-card,
+.about-card,
+.concept-card {
+  will-change: auto;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ==========================================
+   COMPACT PORTFOLIO LAYOUT
+========================================== */
+
+:root {
+  --page-padding: clamp(20px, 5vw, 80px);
+  --section-spacing: clamp(35px, 4vw, 60px);
+}
+
+/* Reduce section spacing */
+
+main > section {
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--section-spacing);
+}
+
+/* Reduce Hero top spacing */
+
+main > section#home {
+  padding-top: 70px;
+  padding-bottom: 40px;
+}
+
+/* Improve section navigation */
+
+html {
+  scroll-padding-top: 80px;
+}
+
+main > section {
+  scroll-margin-top: 80px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  :root {
+    --section-spacing: 45px;
+  }
+
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  main > section {
+    scroll-margin-top: 70px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  :root {
+    --section-spacing: 35px;
+  }
+
+  main > section#home {
+    padding-top: 60px;
+    padding-bottom: 30px;
+  }
+}
+/* ==========================================
+   COMPACT SECTION HEADINGS
+========================================== */
+
+.about-heading,
+.skills-heading,
+.projects-heading,
+.experience-heading,
+.lab-heading,
+.contact-heading {
+  font-size: clamp(26px, 2.7vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+@media (max-width: 600px) {
+  .about-heading,
+  .skills-heading,
+  .projects-heading,
+  .experience-heading,
+  .lab-heading,
+  .contact-heading {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+}
+/* ==========================================
+   STEP 21 - PERFORMANCE OPTIMIZATION
+========================================== */
+
+/* Prevent unnecessary horizontal overflow */
+
+body {
+  overflow-x: clip;
+}
+
+/* Improve rendering isolation for sections */
+
+main > section {
+  position: relative;
+}
+
+/* Optimize interactive elements */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

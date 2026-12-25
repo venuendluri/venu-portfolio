@@ -1,0 +1,138 @@
+<div class="experience-section" #experienceSection>
+  <!-- SECTION HEADER -->
+
+  <div class="experience-header">
+    <div class="section-label">
+      <span class="label-line"></span>
+      04 / PROFESSIONAL EXPERIENCE
+    </div>
+
+    <h2 class="experience-heading">
+      MY JOURNEY
+
+      <span> SO FAR. </span>
+    </h2>
+
+    <p class="experience-description">
+      A journey of learning, collaboration, problem-solving, and building real-world digital
+      applications.
+    </p>
+  </div>
+
+  <!-- EXPERIENCE TIMELINE -->
+
+  <div class="experience-timeline">
+    @for (experience of experiences; track experience.id) {
+      <div class="timeline-item">
+        <!-- TIMELINE INDICATOR -->
+
+        <div class="timeline-marker">
+          <div class="marker-dot"></div>
+
+          <div class="marker-line"></div>
+        </div>
+
+        <!-- EXPERIENCE CARD -->
+
+        <div class="experience-card">
+          <!-- TOP DETAILS -->
+
+          <div class="experience-top">
+            <div class="company-info">
+              <div class="company-icon">C</div>
+
+              <div>
+                <span class="company-label"> PROFESSIONAL EXPERIENCE </span>
+
+                <h3>
+                  {{ experience.company }}
+                </h3>
+              </div>
+            </div>
+
+            @if (experience.current) {
+              <span class="current-badge">
+                <span class="status-dot"></span>
+                CURRENT ROLE
+              </span>
+            }
+          </div>
+
+          <!-- ROLE -->
+
+          <div class="role-section">
+            <h4>
+              {{ experience.role }}
+            </h4>
+
+            <div class="experience-meta">
+              <span> ◷ {{ experience.duration }} </span>
+
+              <span> ◈ {{ experience.location }} </span>
+
+              <span>
+                {{ experience.type }}
+              </span>
+            </div>
+          </div>
+
+          <!-- DESCRIPTION -->
+
+          <p class="role-description">
+            {{ experience.description }}
+          </p>
+
+          <!-- RESPONSIBILITIES -->
+
+          <div class="responsibilities">
+            <h5>KEY CONTRIBUTIONS</h5>
+
+            <div class="responsibility-list">
+              @for (responsibility of experience.responsibilities; track responsibility) {
+                <div class="responsibility-item">
+                  <span class="check-icon"> ↗ </span>
+
+                  <p>
+                    {{ responsibility }}
+                  </p>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- TECHNOLOGIES -->
+
+          <div class="experience-technologies">
+            <h5>TECHNOLOGIES USED</h5>
+
+            <div class="technology-list">
+              @for (tech of experience.technologies; track tech) {
+                <span class="technology-tag">
+                  {{ tech }}
+                </span>
+              }
+            </div>
+          </div>
+
+          <!-- CARD FOOTER -->
+
+          <div class="experience-footer">
+            <span> BUILDING. LEARNING. EVOLVING. </span>
+
+            <span class="footer-symbol"> ↗ </span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- BOTTOM MESSAGE -->
+
+  <div class="journey-footer">
+    <span class="footer-line"></span>
+
+    <p>EVERY EXPERIENCE IS A STEP FORWARD.</p>
+
+    <span class="footer-line"></span>
+  </div>
+</div>

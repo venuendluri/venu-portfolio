@@ -1,0 +1,208 @@
+<div class="contact-section" #contactSection>
+  <!-- BACKGROUND EFFECTS -->
+
+  <div class="contact-glow"></div>
+
+  <!-- SECTION HEADER -->
+
+  <div class="contact-header">
+    <div class="section-label">
+      <span class="label-line"></span>
+      06 / GET IN TOUCH
+    </div>
+
+    <h2 class="contact-heading">
+      LET'S BUILD
+      <span>SOMETHING EXTRAORDINARY.</span>
+    </h2>
+
+    <p class="contact-description">
+      Have an exciting project, an opportunity, or an idea worth exploring? Let's connect and create
+      something meaningful.
+    </p>
+  </div>
+
+  <!-- CONTACT LAYOUT -->
+
+  <div class="contact-layout">
+    <!-- LEFT SIDE -->
+
+    <div class="contact-info">
+      <div class="contact-tag">&lt;let's.connect /&gt;</div>
+
+      <h3>
+        HAVE AN IDEA?
+        <span>LET'S TALK.</span>
+      </h3>
+
+      <p class="contact-intro">
+        I'm always interested in connecting with developers, exploring new technologies, and
+        discussing exciting opportunities.
+      </p>
+
+      <!-- EMAIL -->
+
+      <div class="contact-method">
+        <div class="method-icon">@</div>
+
+        <div class="method-content">
+          <span>EMAIL ME</span>
+
+          <a href="mailto:YOUR_EMAIL@example.com"> YOUR_EMAIL@example.com </a>
+        </div>
+
+        <span class="method-arrow">↗</span>
+      </div>
+
+      <!-- LINKEDIN -->
+
+      <div class="contact-method">
+        <div class="method-icon">in</div>
+
+        <div class="method-content">
+          <span>CONNECT ON LINKEDIN</span>
+
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            LinkedIn Profile
+          </a>
+        </div>
+
+        <span class="method-arrow">↗</span>
+      </div>
+
+      <!-- GITHUB -->
+
+      <div class="contact-method">
+        <div class="method-icon">&lt;/&gt;</div>
+
+        <div class="method-content">
+          <span>EXPLORE MY CODE</span>
+
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+            GitHub Profile
+          </a>
+        </div>
+
+        <span class="method-arrow">↗</span>
+      </div>
+
+      <!-- LOCATION -->
+
+      <div class="contact-location">
+        <span class="location-dot"></span>
+
+        BASED IN BENGALURU, INDIA
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: CONTACT FORM -->
+
+    <div class="contact-form-card">
+      <div class="form-header">
+        <div class="form-title">
+          <span class="form-status"></span>
+
+          SEND A MESSAGE
+        </div>
+
+        <span class="form-code"> CONTACT / 001 </span>
+      </div>
+
+      <form [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
+        <!-- NAME -->
+
+        <div class="form-group">
+          <label for="contact-name"> YOUR NAME </label>
+
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            placeholder="Enter your name"
+            autocomplete="name"
+            maxlength="100"
+            [attr.aria-invalid]="name?.invalid && (name?.touched || submitted())"
+          />
+
+          @if (name?.invalid && (name?.touched || submitted())) {
+            <span class="error-message">
+              @if (name?.hasError('required')) {
+                Name is required.
+              } @else {
+                Name must contain at least 2 characters.
+              }
+            </span>
+          }
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+          <label for="contact-email"> EMAIL ADDRESS </label>
+
+          <input
+            id="contact-email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            maxlength="254"
+            [attr.aria-invalid]="email?.invalid && (email?.touched || submitted())"
+          />
+
+          @if (email?.invalid && (email?.touched || submitted())) {
+            <span class="error-message"> Please enter a valid email address. </span>
+          }
+        </div>
+
+        <!-- MESSAGE -->
+
+        <div class="form-group">
+          <label for="contact-message"> YOUR MESSAGE </label>
+
+          <textarea
+            id="contact-message"
+            formControlName="message"
+            placeholder="Tell me about your idea..."
+            rows="5"
+            maxlength="3000"
+            [attr.aria-invalid]="message?.invalid && (message?.touched || submitted())"
+          ></textarea>
+
+          @if (message?.invalid && (message?.touched || submitted())) {
+            <span class="error-message">
+              @if (message?.hasError('required')) {
+                Message is required.
+              } @else {
+                Message must contain at least 10 characters.
+              }
+            </span>
+          }
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+
+        <button type="submit" class="submit-btn">
+          <span> Open Email Draft </span>
+
+          <span class="button-arrow"> ↗ </span>
+        </button>
+
+        <p class="form-note">
+          This opens your email application with the message filled in. Review and send it from
+          there.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOTTOM MESSAGE -->
+
+  <div class="contact-footer">
+    <span class="footer-line"></span>
+
+    <p>GREAT IDEAS START WITH A CONVERSATION.</p>
+
+    <span class="footer-line"></span>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+@if (isVisible()) {
+  <div
+    class="loader"
+    [class.leaving]="isLeaving()"
+    role="status"
+    aria-label="Opening VENU.EXE portfolio"
+  >
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="loader-grid"></div>
+
+    <div class="loader-glow"></div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="loader-content">
+      <div class="loader-label">INITIALIZING DIGITAL EXPERIENCE</div>
+
+      <h1 class="loader-logo">VENU<span>.EXE</span></h1>
+
+      <p class="loader-tagline">BEYOND THE CODE</p>
+
+      <!-- PROGRESS BAR -->
+
+      <div class="loader-progress">
+        <div class="progress-track">
+          <div class="progress-bar" [style.width.%]="progress()"></div>
+        </div>
+
+        <div class="progress-details">
+          <span>LOADING EXPERIENCE</span>
+
+          <span> {{ progress() }}% </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM LABEL -->
+
+    <div class="loader-bottom">
+      <span>CREATIVITY × TECHNOLOGY</span>
+      <span>VENU.EXE / SYSTEM 001</span>
+    </div>
+  </div>
+}

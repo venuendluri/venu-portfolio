@@ -1,0 +1,49 @@
+<div class="skills-section" #skillsSection>
+  <!-- Section Header -->
+
+  <div class="skills-header">
+    <div class="section-label">
+      <span class="label-line"></span>
+      02 / TECH STACK
+    </div>
+
+    <h2 class="skills-heading">
+      MY DIGITAL
+      <span>ARSENAL.</span>
+    </h2>
+
+    <p class="skills-description">
+      The technologies and tools I use and explore to build modern digital experiences.
+    </p>
+  </div>
+
+  <!-- Skills Grid -->
+
+  <div class="skills-grid">
+    @for (skill of skills; track skill.name) {
+      <div class="skill-card" [style.--skill-color]="skill.color">
+        <div class="skill-icon">
+          {{ skill.icon }}
+        </div>
+
+        <div class="skill-info">
+          <h3>{{ skill.name }}</h3>
+
+          <span>{{ skill.category }}</span>
+        </div>
+
+        <div class="skill-glow"></div>
+      </div>
+    }
+  </div>
+
+  <!-- Bottom Message -->
+
+  <div class="skills-footer">
+    <span class="footer-line"></span>
+
+    <p>ALWAYS LEARNING. ALWAYS BUILDING. ALWAYS EVOLVING.</p>
+
+    <span class="footer-line"></span>
+  </div>
+</div>
